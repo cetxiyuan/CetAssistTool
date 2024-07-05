@@ -20,6 +20,8 @@ public:
 private slots:
     void modeChanged(QClipboard::Mode mode);
 
+    void on_clearButton_clicked();
+
 private:
     Ui::MainWindow *ui;
     QClipboard *const m_clipboard;

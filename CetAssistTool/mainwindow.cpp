@@ -59,7 +59,7 @@ void MainWindow::modeChanged(QClipboard::Mode mode)
     
     QString text = m_clipboard->text(mode);
     //qDebug() << "text" << text;
-    if (!text.isEmpty()) {
+    if (!text.isEmpty() && text.length() < 1 * 1024 * 1024) {
         QString dataTime = tr("[%1]").arg(QDateTime::currentDateTime()
             .toString("yyyy-MM-ddThh:mm:ss"));
         ui->textEdit->moveCursor(QTextCursor::Start, QTextCursor::MoveAnchor);
@@ -68,3 +68,8 @@ void MainWindow::modeChanged(QClipboard::Mode mode)
     }
 }
 
+
+void MainWindow::on_clearButton_clicked()
+{
+    ui->textEdit->clear();
+}
