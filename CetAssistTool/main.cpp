@@ -40,7 +40,8 @@ int main(int argc, char *argv[])
     shared.create(1);
 
     QTextCodec::setCodecForLocale(QTextCodec::codecForLocale());
-    QApplication::setStyle(QStyleFactory::create(QStyleFactory::keys().last()));
+    QStringList list = QStyleFactory::keys();
+    QApplication::setStyle(QStyleFactory::create(list.last()));
     setApplicationStartup(true);
     
     MainWindow w;
