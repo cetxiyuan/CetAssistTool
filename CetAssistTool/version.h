@@ -19,7 +19,7 @@
     CAST110: CetAssistTool 110
     EB17: E(24年, A-20年)B(11月 A-10月 B-11月 C-12月)17(06日 17-11(月)=06)
 */
-#define RELEASE_DATE            "(CXYQK5152.CAST110.EC21)" // "(2024-12-09)"
+#define RELEASE_DATE            "(CXYQK5152.CAST110.EC22)" // "(2024-12-10)"
 
 /* 补丁包号(月+日+序号) */
 #define PATCH_PACKET            "9201"
