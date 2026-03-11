@@ -1,6 +1,10 @@
 #ifndef VERSION_H
 #define VERSION_H
 
+/**
+ 测试使用
+*/
+
 /* 是否为正式版 */
 #define IS_RELEASE_VERSION      ( 1 )
 
