@@ -1,0 +1,47 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.8",
+  "base_commit_sha": "084758320c7a888925aeab7743a35db5411b0ff3",
+  "prompts": {
+    "26452f48472ea7a1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b0484a25-19ec-4c59-8f11-ca6af516d726",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "cetxiyuan <zhengjianyu@yaxon.com>",
+      "messages": [],
+      "total_additions": 129,
+      "total_deletions": 4,
+      "accepted_lines": 129,
+      "overriden_lines": 0
+    },
+    "cfc1667e83773bca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c2550e2-7590-4429-9882-81b3c5001bad",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "cetxiyuan <zhengjianyu@yaxon.com>",
+      "messages": [],
+      "total_additions": 48,
+      "total_deletions": 0,
+      "accepted_lines": 44,
+      "overriden_lines": 0
+    },
+    "ece3cc3dbb4b88f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b73951cf-5f4c-4e08-b1c1-3060c1768c57",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "cetxiyuan <zhengjianyu@yaxon.com>",
+      "messages": [],
+      "total_additions": 99,
+      "total_deletions": 0,
+      "accepted_lines": 99,
+      "overriden_lines": 0
+    }
+  }
+}
