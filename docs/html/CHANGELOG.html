@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHANGELOG - CetAssistTool</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: #fafafa;
+      color: #1e2a3e;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .page-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+      position: relative;
+    }
+
+    .copy-all-btn {
+      position: absolute;
+      top: 32px;
+      right: 24px;
+      background: #4a90d9;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+      z-index: 10;
+    }
+    .copy-all-btn:hover { background: #357abd; }
+
+    #doc-content h1 {
+      font-size: 2rem;
+      color: #1e2a3e;
+      border-bottom: 3px solid #4a90d9;
+      padding-bottom: 10px;
+      margin: 0 0 24px;
+    }
+    #doc-content h2 {
+      font-size: 1.25rem;
+      color: #2c3e50;
+      border-left: 4px solid #4a90d9;
+      padding-left: 12px;
+      margin: 32px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #doc-content h3 {
+      font-size: 1rem;
+      color: #34495e;
+      margin: 18px 0 8px;
+      font-weight: 600;
+    }
+
+    #doc-content p { margin: 10px 0; }
+    #doc-content ul, #doc-content ol { margin: 8px 0 8px 24px; }
+    #doc-content li { margin: 3px 0; }
+    #doc-content blockquote {
+      border-left: 4px solid #4a90d9;
+      background: #eef4fb;
+      color: #3b3f46;
+      padding: 10px 16px;
+      margin: 16px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    #doc-content hr {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 24px 0;
+    }
+    #doc-content strong { color: #1e2a3e; }
+
+    #doc-content code:not(pre code) {
+      background: #f0f4f8 !important;
+      color: #c7254e !important;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      font-family: "Consolas", "Courier New", monospace;
+    }
+
+    #doc-content pre {
+      background: #1e1e1e;
+      border-radius: 8px;
+      padding: 0;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+    #doc-content pre code {
+      display: block;
+      padding: 16px 20px;
+      font-size: 0.88em;
+      font-family: "Consolas", "Courier New", monospace;
+      line-height: 1.6;
+      color: #abb2bf;
+    }
+
+    /* 版本块样式 */
+    .version-block {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 20px 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .version-block h2 {
+      border: none;
+      padding: 0;
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+    }
+    .version-tag {
+      display: inline-block;
+      background: #4a90d9;
+      color: #fff;
+      border-radius: 5px;
+      padding: 1px 10px;
+      font-size: 0.88em;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .version-date {
+      font-size: 0.85em;
+      color: #8a9bb0;
+      font-weight: 400;
+    }
+
+    /* 变更类型标签 */
+    .change-type {
+      display: inline-block;
+      font-size: 0.78em;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 4px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .type-added   { background: #d4edda; color: #1a7a3a; }
+    .type-changed { background: #fff3cd; color: #856404; }
+    .type-fixed   { background: #f8d7da; color: #842029; }
+    .type-tech    { background: #e2d9f3; color: #5a3e9e; }
+
+    #doc-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.93em;
+    }
+    #doc-content th {
+      background: #eef4fb;
+      color: #2c3e50;
+      font-weight: 600;
+      padding: 10px 14px;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+    }
+    #doc-content td {
+      padding: 9px 14px;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    #doc-content tr:nth-child(even) td { background: #f6f8fa; }
+
+    .page-footer {
+      text-align: center;
+      margin-top: 56px;
+      font-size: 0.82em;
+      color: #8a9bb0;
+    }
+
+    .copy-toast {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #323a4a;
+      color: #fff;
+      padding: 10px 26px;
+      border-radius: 24px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 9999;
+    }
+    .copy-toast.show { opacity: 1; }
+
+    @media (max-width: 640px) {
+      .copy-all-btn { position: static; display: block; margin: 0 0 16px auto; width: fit-content; }
+      #doc-content h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+  <button class="copy-all-btn" onclick="copyAll()">Copy</button>
+
+  <div id="doc-content">
+
+    <h1>CHANGELOG</h1>
+
+    <blockquote>
+      CetAssistTool 版本变更历史<br>
+      作者：CetXiyuan
+    </blockquote>
+
+    <p>所有重要的变更都将记录在此文件中。</p>
+    <p>格式基于 <a href="https://keepachangelog.com/zh-CN/1.0.0/" style="color:#4a90d9;">Keep a Changelog</a>，版本号遵循 <a href="https://semver.org/lang/zh-CN/" style="color:#4a90d9;">语义化版本</a>。</p>
+
+    <hr>
+
+    <div class="version-block">
+      <h2>
+        <span class="version-tag">V1.1.2</span>
+        <span class="version-date">2025-06-16</span>
+      </h2>
+      <h3><span class="change-type type-changed">Changed</span></h3>
+      <ul>
+        <li>更新 SSL 相关的运行库</li>
+      </ul>
+    </div>
+
+    <div class="version-block">
+      <h2>
+        <span class="version-tag">V1.1.1</span>
+        <span class="version-date">2024-11-17</span>
+      </h2>
+      <h3><span class="change-type type-added">Added</span></h3>
+      <ul>
+        <li>支持高分辨率自动调整 (High DPI Scaling)</li>
+        <li>添加 .gitattributes 文件</li>
+      </ul>
+      <h3><span class="change-type type-changed">Changed</span></h3>
+      <ul>
+        <li>迁移到 Qt 5.15.2 内核 (MinGW 81_32位编译器)</li>
+        <li>去除 Qt 5.15.2 下的编译警告</li>
+      </ul>
+      <h3><span class="change-type type-tech">Technical</span></h3>
+      <ul>
+        <li>引入 CMake 编译方式支持</li>
+        <li>CetAssistTool.pro 中添加 version.h 头文件</li>
+      </ul>
+    </div>
+
+    <div class="version-block">
+      <h2>
+        <span class="version-tag">V1.1.0</span>
+        <span class="version-date">2024-10-06</span>
+      </h2>
+      <h3><span class="change-type type-changed">Changed</span></h3>
+      <ul>
+        <li>迁移到 Qt 5.15.2 内核 (MinGW 81_32位编译器)</li>
+        <li>更新版本管理系统</li>
+      </ul>
+      <h3><span class="change-type type-tech">Technical</span></h3>
+      <ul>
+        <li>引入 CMake 构建支持</li>
+      </ul>
+    </div>
+
+    <div class="version-block">
+      <h2>
+        <span class="version-tag">V1.0.3</span>
+        <span class="version-date" style="font-style:italic;">日期未记录</span>
+      </h2>
+      <h3><span class="change-type type-fixed">Fixed</span></h3>
+      <ul>
+        <li>更新 version.h 版本信息</li>
+      </ul>
+    </div>
+
+    <div class="version-block">
+      <h2>
+        <span class="version-tag">v1.0.2</span>
+        <span class="version-date" style="font-style:italic;">日期未记录</span>
+      </h2>
+      <h3><span class="change-type type-added">Added</span></h3>
+      <ul>
+        <li>添加「清除」按钮功能，一键清空历史记录</li>
+        <li>添加大于 1MB 的文本数据过滤，避免内存占用过大</li>
+      </ul>
+    </div>
+
+    <div class="version-block">
+      <h2>
+        <span class="version-tag">v1.0.1</span>
+        <span class="version-date" style="font-style:italic;">日期未记录</span>
+      </h2>
+      <h3><span class="change-type type-added">Added</span></h3>
+      <ul>
+        <li>首次发布版本</li>
+        <li>系统托盘最小化功能</li>
+        <li>剪贴板文本自动监听与记录</li>
+        <li>开机自启动支持</li>
+        <li>单实例运行检测</li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2 style="border:none;padding:0;margin:28px 0 12px;font-size:1.2rem;color:#2c3e50;">版本标签对照</h2>
+    <table>
+      <thead><tr><th>标签</th><th>提交</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>V1.0.1</code></td><td><code>903569f</code></td><td>首次发布</td></tr>
+        <tr><td><code>V1.0.2</code></td><td><code>813f99b</code></td><td>添加清除功能</td></tr>
+        <tr><td><code>V1.0.3</code></td><td><code>f05dee8</code></td><td>版本信息更新</td></tr>
+        <tr><td><code>V1.1.0</code></td><td><code>9d1d1fe</code></td><td>Qt 5.15.2 迁移</td></tr>
+        <tr><td><code>V1.1.1</code></td><td><code>d4623c2</code></td><td>高 DPI 支持</td></tr>
+        <tr><td><code>V1.1.2</code></td><td><code>0e00d5a</code></td><td>SSL 库更新</td></tr>
+      </tbody>
+    </table>
+
+  </div><!-- /doc-content -->
+
+  <div class="page-footer">📄 文档转换 · 笔名 CetXiyuan</div>
+</div><!-- /page-wrap -->
+
+<div class="copy-toast" id="copyToast"></div>
+
+<script>
+  hljs.highlightAll();
+
+  function showToast(msg) {
+    const t = document.getElementById('copyToast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  function copyAll() {
+    const el = document.getElementById('doc-content');
+    const text = el.innerText || el.textContent;
+    navigator.clipboard.writeText(text)
+      .then(() => showToast('✅ 已复制全文'))
+      .catch(() => showToast('❌ 复制失败，请手动选择复制'));
+  }
+</script>
+</body>
+</html>
