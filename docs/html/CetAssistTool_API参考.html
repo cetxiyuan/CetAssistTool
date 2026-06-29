@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CetAssistTool API 参考</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/shell.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/makefile.min.js"></script>
+    <style>
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #fafafa;
+            color: #1e2a3e;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+        #doc-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 24px 60px;
+        }
+        h1 {
+            font-size: 2em;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+            color: #1e2a3e;
+        }
+        h2 {
+            font-size: 1.5em;
+            margin-top: 36px;
+            margin-bottom: 16px;
+            color: #2c3e50;
+            border-bottom: 1px solid #edf2f7;
+            padding-bottom: 8px;
+        }
+        h3 {
+            font-size: 1.2em;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            color: #3b3f46;
+        }
+        h4 {
+            font-size: 1.05em;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            color: #4a5568;
+        }
+        p { margin-bottom: 14px; }
+        ul, ol { margin-bottom: 14px; padding-left: 28px; }
+        li { margin-bottom: 6px; }
+        a { color: #3182ce; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background: #f6f8fa;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) td { background: #fafbfc; }
+
+        blockquote {
+            border-left: 4px solid #3182ce;
+            padding: 10px 18px;
+            margin-bottom: 14px;
+            background: #f0f4f8;
+            color: #4a5568;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 28px 0;
+        }
+
+        pre {
+            position: relative;
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 18px;
+            overflow-x: auto;
+            margin-bottom: 18px;
+        }
+        pre code {
+            color: #abb2bf;
+            font-family: "Cascadia Code", "Fira Code", "Consolas", "Courier New", monospace;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        #doc-content code:not(pre code) {
+            background: #f0f4f8 !important;
+            color: #c7254e !important;
+            font-family: "Cascadia Code", "Fira Code", "Consolas", "Courier New", monospace;
+            font-size: 0.9em;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .code-block-wrapper { position: relative; }
+        .copy-code-btn {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #abb2bf;
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: inherit;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+        .copy-code-btn:hover { opacity: 1; background: rgba(255,255,255,0.18); }
+
+        .toolbar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 12px;
+        }
+        .copy-all-btn {
+            background: #3182ce;
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        .copy-all-btn:hover { background: #2b6cb0; }
+
+        #toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e2a3e;
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 8px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        #toast.show { opacity: 1; }
+
+        .footer {
+            margin-top: 48px;
+            padding-top: 18px;
+            border-top: 1px solid #e2e8f0;
+            color: #a0aec0;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .mermaid-text {
+            background: #f6f8fa;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 16px 20px;
+            font-family: "Cascadia Code", "Fira Code", "Consolas", "Courier New", monospace;
+            font-size: 13px;
+            white-space: pre;
+            overflow-x: auto;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 680px) {
+            #doc-container { padding: 20px 14px 40px; }
+            h1 { font-size: 1.5em; }
+            pre { padding: 12px; }
+        }
+
+    </style>
+</head>
+<body>
+<div id="doc-container">
+    <div class="toolbar"><button class="copy-all-btn" onclick="copyFullText()">&#x1F4CB; 复制全文</button></div>
+    <div id="doc-content">
+<h1 id="cetassisttool-api">CetAssistTool API 参考</h1>
+<blockquote>
+<p>作者：CetXiyuan
+文档生成日期：2025-05-11 / 更新：2026-06-29</p>
+</blockquote>
+<hr />
+<h2 id="1">1. 概述</h2>
+<p>CetAssistTool 采用单窗口架构，公开 API 集中在 <code>MainWindow</code> 类和 <code>version.h</code> 宏定义中。本项目不导出动态库 API，以下为项目内可被引用的所有公开符号。</p>
+<hr />
+<h2 id="2">2. 全局函数</h2>
+<h3 id="21-setapplicationstartup">2.1 setApplicationStartup()</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setApplicationStartup</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">isAutoStart</span><span class="p">);</span>
+</code></pre></div>
+
+<p><strong>文件</strong>：<code>main.cpp</code>（文件作用域静态函数，仅 main.cpp 内部可见）</p>
+<p><strong>用途</strong>：向 Windows 注册表写入或删除开机自启动项。</p>
+<p><strong>参数</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isAutoStart</code></td>
+<td><code>bool</code></td>
+<td><code>true</code> 时写入 <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code> 注册表键，<code>false</code> 时删除</td>
+</tr>
+</tbody>
+</table>
+<p><strong>返回值</strong>：无</p>
+<p><strong>注册表路径</strong>：<code>HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run</code></p>
+<p><strong>注意</strong>：该函数为 <code>static</code> 文件作用域函数，仅供 <code>main()</code> 调用，不对外暴露。每次启动时强制写入（用于更新安装路径变更的情况）。</p>
+<hr />
+<h2 id="3">3. 核心类</h2>
+<h3 id="31-mainwindow">3.1 MainWindow</h3>
+<p><strong>文件</strong>：<code>mainwindow.h</code> / <code>mainwindow.cpp</code></p>
+<p><strong>基类</strong>：<code>QMainWindow</code></p>
+<p><strong>用途</strong>：应用程序主窗口，负责剪贴板监听、文本记录、系统托盘管理和用户交互。是项目中唯一的窗口类。</p>
+<h4 id="311">3.1.1 构造函数</h4>
+<div class="codehilite"><pre><span></span><code><span class="n">MainWindow</span><span class="p">(</span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="n">parent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">);</span>
+</code></pre></div>
+
+<p><strong>参数</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parent</code></td>
+<td><code>QWidget*</code></td>
+<td>父窗口指针，默认为 <code>nullptr</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>初始化流程</strong>：</p>
+<ol>
+<li>通过 <code>Ui::MainWindow</code> 加载 <code>mainwindow.ui</code> 界面</li>
+<li>获取全局剪贴板对象：<code>QApplication::clipboard()</code></li>
+<li>设置 <code>QTextEdit</code> 为只读，字体为 "Microsoft YaHei" 9pt</li>
+<li>窗口标题设置为 <code>"CetAssistTool V&lt;版本号&gt; &lt;发布日期编码&gt;"</code></li>
+<li>设置 <code>QApplication::setQuitOnLastWindowClosed(false)</code>（关闭窗口不退出程序）</li>
+<li>连接 <code>QClipboard::changed</code> 信号到 <code>modeChanged</code> 槽</li>
+<li>创建系统托盘图标及右键菜单</li>
+<li>初始状态最小化：<code>showMinimized()</code></li>
+</ol>
+<h4 id="312">3.1.2 析构函数</h4>
+<div class="codehilite"><pre><span></span><code><span class="o">~</span><span class="n">MainWindow</span><span class="p">();</span>
+</code></pre></div>
+
+<p>释放 <code>Ui::MainWindow</code> 指针。<code>m_clipboard</code> 为指向 Qt 全局单例的常指针，无需手动释放。</p>
+<h4 id="313">3.1.3 槽函数</h4>
+<h5 id="modechanged">modeChanged()</h5>
+<div class="codehilite"><pre><span></span><code><span class="k">private</span><span class="w"> </span><span class="n">slots</span><span class="o">:</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">modeChanged</span><span class="p">(</span><span class="n">QClipboard</span><span class="o">::</span><span class="n">Mode</span><span class="w"> </span><span class="n">mode</span><span class="p">);</span>
+</code></pre></div>
+
+<p><strong>触发时机</strong>：<code>QClipboard::changed</code> 信号发出时自动调用。</p>
+<p><strong>参数</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>QClipboard::Mode</code></td>
+<td>发生变化的剪贴板模式（Clipboard / Selection / FindBuffer）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>处理逻辑</strong>：</p>
+<ol>
+<li><strong>自身复制过滤</strong>：如果 <code>m_clipboard-&gt;ownsClipboard()</code> 返回 <code>true</code>，直接返回</li>
+<li><strong>模式过滤</strong>：只处理 <code>QClipboard::Clipboard</code> 模式（Ctrl+C/Ctrl+V 使用的标准剪贴板）</li>
+<li><strong>内容获取</strong>：调用 <code>m_clipboard-&gt;text(mode)</code> 获取文本</li>
+<li><strong>大小过滤</strong>：跳过空文本或长度 &gt;= 1MB（1048576 字节）的文本</li>
+<li><strong>格式化插入</strong>：生成带时间戳的 HTML 内容插入 <code>QTextEdit</code> 头部</li>
+</ol>
+<p><strong>插入的 HTML 格式</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">b</span><span class="p">&gt;</span>[yyyy-MM-ddThh:mm:ss]<span class="p">&lt;/</span><span class="nt">b</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">pre</span><span class="p">&gt;</span>（HTML 转义后的剪贴板文本）<span class="p">&lt;/</span><span class="nt">pre</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<p><strong>调试代码</strong>（已注释）：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">//qDebug() &lt;&lt; &quot;mode&quot; &lt;&lt; mode &lt;&lt; &quot;ownsClipboard&quot; &lt;&lt; m_clipboard-&gt;ownsClipboard();</span>
+<span class="c1">//qDebug() &lt;&lt; &quot;text&quot; &lt;&lt; text;</span>
+</code></pre></div>
+
+<h5 id="on_clearbutton_clicked">on_clearButton_clicked()</h5>
+<div class="codehilite"><pre><span></span><code><span class="k">private</span><span class="w"> </span><span class="n">slots</span><span class="o">:</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">on_clearButton_clicked</span><span class="p">();</span>
+</code></pre></div>
+
+<p><strong>触发时机</strong>：用户点击 UI 中的"清除"按钮（<code>clearButton</code>）时，利用 Qt 自动信号槽连接（<code>on_&lt;objectName&gt;_&lt;signalName&gt;()</code> 命名约定）。</p>
+<p><strong>功能</strong>：调用 <code>ui-&gt;textEdit-&gt;clear()</code> 清空所有剪贴板历史记录。</p>
+<h4 id="314">3.1.4 私有成员变量</h4>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ui</code></td>
+<td><code>Ui::MainWindow *</code></td>
+<td>Qt UI 对象指针，管理界面控件生命周期</td>
+</tr>
+<tr>
+<td><code>m_clipboard</code></td>
+<td><code>QClipboard *const</code></td>
+<td>指向全局剪贴板单例的常指针，在构造列表中初始化</td>
+</tr>
+</tbody>
+</table>
+<h4 id="315">3.1.5 信号/槽连接汇总</h4>
+<table>
+<thead>
+<tr>
+<th>信号</th>
+<th>发送者</th>
+<th>槽/接收者</th>
+<th>连接方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QClipboard::changed(QClipboard::Mode)</code></td>
+<td><code>m_clipboard</code></td>
+<td><code>MainWindow::modeChanged</code></td>
+<td><code>connect()</code> 直接连接</td>
+</tr>
+<tr>
+<td><code>QSystemTrayIcon::activated(ActivationReason)</code></td>
+<td><code>trayIcon</code></td>
+<td>Lambda 表达式</td>
+<td><code>connect()</code> + Lambda</td>
+</tr>
+<tr>
+<td><code>QPushButton::clicked()</code></td>
+<td><code>clearButton</code></td>
+<td><code>MainWindow::on_clearButton_clicked</code></td>
+<td>自动连接（命名约定）</td>
+</tr>
+<tr>
+<td><code>QAction::triggered()</code></td>
+<td>托盘菜单"退出"</td>
+<td><code>QApplication::quit</code></td>
+<td><code>connect()</code> 直接连接</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="32-uimainwindow">3.2 Ui::MainWindow</h3>
+<p><strong>来源</strong>：Qt UIC 工具从 <code>mainwindow.ui</code> 自动生成。</p>
+<p><strong>用途</strong>：管理 UI 控件的创建和布局。</p>
+<p><strong>主要控件</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>控件名</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>centralwidget</code></td>
+<td><code>QWidget</code></td>
+<td>中央窗口部件</td>
+</tr>
+<tr>
+<td><code>textEdit</code></td>
+<td><code>QTextEdit</code></td>
+<td>只读文本显示区，字体 Microsoft YaHei 9pt</td>
+</tr>
+<tr>
+<td><code>clearButton</code></td>
+<td><code>QPushButton</code></td>
+<td>"清除"按钮，清空 textEdit 内容</td>
+</tr>
+<tr>
+<td><code>menubar</code></td>
+<td><code>QMenuBar</code></td>
+<td>空菜单栏（仅占位，无菜单项）</td>
+</tr>
+<tr>
+<td><code>horizontalSpacer</code></td>
+<td><code>QSpacerItem</code></td>
+<td>水平弹簧，将"清除"按钮推到右下角</td>
+</tr>
+</tbody>
+</table>
+<p><strong>布局结构</strong>：</p>
+<div class="codehilite"><pre><span></span><code>QMainWindow
+└── centralwidget (QWidget, QGridLayout)
+    ├── [row=0, col=0, colspan=2] textEdit (QTextEdit)
+    ├── [row=1, col=0] horizontalSpacer
+    └── [row=1, col=1] clearButton (QPushButton)
+</code></pre></div>
+
+<hr />
+<h2 id="4-versionh">4. 全局宏定义（version.h）</h2>
+<h3 id="41">4.1 版本号宏</h3>
+<table>
+<thead>
+<tr>
+<th>宏</th>
+<th>类型/值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VER_MAJOR</code></td>
+<td><code>1</code></td>
+<td>主版本号</td>
+</tr>
+<tr>
+<td><code>VER_MINOR</code></td>
+<td><code>1</code></td>
+<td>次版本号</td>
+</tr>
+<tr>
+<td><code>VER_MICRO</code></td>
+<td><code>2</code></td>
+<td>修订版本号</td>
+</tr>
+<tr>
+<td><code>IS_RELEASE_VERSION</code></td>
+<td><code>1</code></td>
+<td>正式版标志（非 0 为正式版）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42">4.2 版本字符串宏</h3>
+<table>
+<thead>
+<tr>
+<th>宏</th>
+<th>示例值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>APP_VERSION</code></td>
+<td><code>"1.1.2"</code></td>
+<td>三阶版本字符串。正式版为 <code>"1.1.2"</code>；补丁版为 <code>"1.1.2.9201"</code>（附加补丁包号）</td>
+</tr>
+<tr>
+<td><code>TIP_VERSION</code></td>
+<td><code>"(CXYQK5152.CAST110.F622)"</code></td>
+<td>发布日期编码。正式版（<code>IS_RELEASE_VERSION=1</code>）为日期编码；补丁版（<code>IS_RELEASE_VERSION=0</code>）为 <code>"日期编码 Patch-补丁号"</code></td>
+</tr>
+<tr>
+<td><code>VERSION_CHECK(major, minor, micro)</code></td>
+<td><code>((major&lt;&lt;16)\|(minor&lt;&lt;8)\|(micro&lt;&lt;0))</code></td>
+<td>版本号数值比较宏</td>
+</tr>
+<tr>
+<td><code>VERSION_STRING(major, minor, micro)</code></td>
+<td><code>"1.1.2"</code></td>
+<td>将三数字转为点分版本字符串</td>
+</tr>
+<tr>
+<td><code>DIRECT_STRING(major, minor, micro)</code></td>
+<td><code>"112"</code></td>
+<td>将三数字直接拼接</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43">4.3 产品信息宏</h3>
+<table>
+<thead>
+<tr>
+<th>宏</th>
+<th>示例值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>APP_NAME</code></td>
+<td><code>"CetAssistTool"</code></td>
+<td>应用名称</td>
+</tr>
+<tr>
+<td><code>COMPANY_NAME</code></td>
+<td><code>"CetXiyuan"</code></td>
+<td>公司/作者名称</td>
+</tr>
+<tr>
+<td><code>FILE_DESCRIPTION</code></td>
+<td><code>"CetAssistTool based on Qt 5.15.2 (MinGW, 32 bit)"</code></td>
+<td>文件描述</td>
+</tr>
+<tr>
+<td><code>LEGAL_COPYRIGHT</code></td>
+<td><code>"Copyright 2008-2035 The CetXiyuan Ltd. All rights reserved."</code></td>
+<td>版权声明</td>
+</tr>
+<tr>
+<td><code>PRODUCT_NAME</code></td>
+<td><code>"CetAssistTool110"</code></td>
+<td>产品名称（含大版本号）</td>
+</tr>
+<tr>
+<td><code>ORGANIZATION_DOMAIN</code></td>
+<td><code>"https://www.cetxiyuan.com/"</code></td>
+<td>组织域名</td>
+</tr>
+<tr>
+<td><code>RELEASE_DATE</code></td>
+<td><code>"(CXYQK5152.CAST110.F622)"</code></td>
+<td>发布日期编码</td>
+</tr>
+<tr>
+<td><code>PATCH_PACKET</code></td>
+<td><code>"9201"</code></td>
+<td>补丁包号（月+日+序号）</td>
+</tr>
+<tr>
+<td><code>PRODUCT_ICON</code></td>
+<td><code>"images/favorite.ico"</code></td>
+<td>图标路径</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-windows">4.4 Windows 版本资源宏</h3>
+<table>
+<thead>
+<tr>
+<th>宏</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FILE_VERSION</code></td>
+<td><code>1,1,2</code></td>
+<td>Windows 文件版本（逗号分隔数字）</td>
+</tr>
+<tr>
+<td><code>PRODUCT_VERSION</code></td>
+<td><code>1,1,2</code></td>
+<td>Windows 产品版本</td>
+</tr>
+<tr>
+<td><code>FILE_VERSION_STR</code></td>
+<td><code>"1.1.2"</code></td>
+<td>文件版本字符串</td>
+</tr>
+<tr>
+<td><code>PRODUCT_VERSION_STR</code></td>
+<td><code>"1.1.2"</code></td>
+<td>产品版本字符串</td>
+</tr>
+<tr>
+<td><code>ORIGINAL_NAME</code></td>
+<td><code>"CetAssistTool.exe"</code></td>
+<td>原始文件名</td>
+</tr>
+</tbody>
+</table>
+<h3 id="45-release_date">4.5 RELEASE_DATE 编码规则</h3>
+<p>格式：<code>(CXYQK5152.CAST110.XXXX)</code></p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CXYQK5152</code></td>
+<td>CetXiyuan Qt Kernel 5.15.2</td>
+</tr>
+<tr>
+<td><code>CAST110</code></td>
+<td>CetAssistTool 产品序号 110</td>
+</tr>
+<tr>
+<td><code>XXXX</code>（如 <code>F622</code>）</td>
+<td>年份字母 + 月份 + 日期偏移</td>
+</tr>
+</tbody>
+</table>
+<p><strong>编码规则详解：</strong></p>
+<ul>
+<li><strong>年份</strong>：A=2020年, B=2021年, C=2022年, D=2023年, E=2024年, F=2025年, 以此类推</li>
+<li><strong>月份</strong>：1~9月直接用数字，10月=A, 11月=B, 12月=C</li>
+<li><strong>日期</strong>：数值减去月份值。如 F622 → 22-6=16，表示6月16日（月份6月直接使用数字6）</li>
+</ul>
+<p><strong>示例</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>编码</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>F622</code></td>
+<td>2025年6月16日 (22-6=16)</td>
+</tr>
+<tr>
+<td><code>EB17</code></td>
+<td>2024年11月6日 (17-11=6)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-qt">5. 重要枚举（Qt 框架内置）</h2>
+<h3 id="51-qclipboardmode">5.1 QClipboard::Mode</h3>
+<table>
+<thead>
+<tr>
+<th>值</th>
+<th>说明</th>
+<th>项目使用情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QClipboard::Clipboard</code></td>
+<td>标准剪贴板（Ctrl+C/V）</td>
+<td><strong>仅处理此模式</strong></td>
+</tr>
+<tr>
+<td><code>QClipboard::Selection</code></td>
+<td>X11 选择剪贴板</td>
+<td>忽略</td>
+</tr>
+<tr>
+<td><code>QClipboard::FindBuffer</code></td>
+<td>X11 查找缓冲区</td>
+<td>忽略</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-qsystemtrayiconactivationreason">5.2 QSystemTrayIcon::ActivationReason</h3>
+<table>
+<thead>
+<tr>
+<th>值</th>
+<th>说明</th>
+<th>项目使用情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QSystemTrayIcon::Trigger</code></td>
+<td>左键单击托盘图标</td>
+<td><strong>仅响应此激活方式</strong>，用于还原窗口</td>
+</tr>
+<tr>
+<td><code>QSystemTrayIcon::DoubleClick</code></td>
+<td>双击托盘图标</td>
+<td>未处理</td>
+</tr>
+<tr>
+<td><code>QSystemTrayIcon::MiddleClick</code></td>
+<td>中键点击</td>
+<td>未处理</td>
+</tr>
+<tr>
+<td><code>QSystemTrayIcon::Context</code></td>
+<td>右键菜单请求</td>
+<td>自动弹出菜单</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6">6. 资源文件</h2>
+<h3 id="61-imagesqrc">6.1 images.qrc</h3>
+<div class="codehilite"><pre><span></span><code><span class="nt">&lt;RCC&gt;</span>
+<span class="w">    </span><span class="nt">&lt;qresource</span><span class="w"> </span><span class="na">prefix=</span><span class="s">&quot;/&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;file&gt;</span>images/favorite.ico<span class="nt">&lt;/file&gt;</span>
+<span class="w">        </span><span class="nt">&lt;file&gt;</span>images/favorite.png<span class="nt">&lt;/file&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/qresource&gt;</span>
+<span class="nt">&lt;/RCC&gt;</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>资源路径</th>
+<th>物理文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:/images/favorite.png</code></td>
+<td><code>CetAssistTool/images/favorite.png</code></td>
+<td>系统托盘图标 (16x16)</td>
+</tr>
+<tr>
+<td><code>:/images/favorite.ico</code></td>
+<td><code>CetAssistTool/images/favorite.ico</code></td>
+<td>应用图标（.rc 文件引用）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>文档由 Claude Code 自动生成</em></p>
+    </div>
+    <div class="footer">&#x1F4C4; 文档转换 &middot; 笔名 CetXiyuan</div>
+</div>
+<div id="toast"></div>
+<script>
+
+    hljs.highlightAll();
+
+    document.querySelectorAll('#doc-content pre').forEach(function(pre) {
+        var wrapper = document.createElement('div');
+        wrapper.className = 'code-block-wrapper';
+        pre.parentNode.insertBefore(wrapper, pre);
+        wrapper.appendChild(pre);
+
+        var btn = document.createElement('button');
+        btn.className = 'copy-code-btn';
+        btn.innerHTML = '&#x1F4CB; \u590d\u5236';
+        btn.onclick = function() {
+            var code = pre.querySelector('code') || pre;
+            navigator.clipboard.writeText(code.textContent).then(function() {
+                showToast('&#x2705; \u5df2\u590d\u5236\u4ee3\u7801\u5757');
+            });
+        };
+        wrapper.appendChild(btn);
+    });
+
+    function copyFullText() {
+        var content = document.getElementById('doc-content');
+        navigator.clipboard.writeText(content.innerText).then(function() {
+            showToast('&#x2705; \u5df2\u590d\u5236\u5168\u6587');
+        });
+    }
+
+    function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.innerHTML = msg;
+        t.classList.add('show');
+        setTimeout(function() { t.classList.remove('show'); }, 2000);
+    }
+
+</script>
+</body>
+</html>

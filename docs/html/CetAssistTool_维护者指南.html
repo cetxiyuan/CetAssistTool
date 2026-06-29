@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CetAssistTool 维护者指南</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/shell.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/makefile.min.js"></script>
+    <style>
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #fafafa;
+            color: #1e2a3e;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+        #doc-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 24px 60px;
+        }
+        h1 {
+            font-size: 2em;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+            color: #1e2a3e;
+        }
+        h2 {
+            font-size: 1.5em;
+            margin-top: 36px;
+            margin-bottom: 16px;
+            color: #2c3e50;
+            border-bottom: 1px solid #edf2f7;
+            padding-bottom: 8px;
+        }
+        h3 {
+            font-size: 1.2em;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            color: #3b3f46;
+        }
+        h4 {
+            font-size: 1.05em;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            color: #4a5568;
+        }
+        p { margin-bottom: 14px; }
+        ul, ol { margin-bottom: 14px; padding-left: 28px; }
+        li { margin-bottom: 6px; }
+        a { color: #3182ce; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background: #f6f8fa;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) td { background: #fafbfc; }
+
+        blockquote {
+            border-left: 4px solid #3182ce;
+            padding: 10px 18px;
+            margin-bottom: 14px;
+            background: #f0f4f8;
+            color: #4a5568;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 28px 0;
+        }
+
+        pre {
+            position: relative;
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 18px;
+            overflow-x: auto;
+            margin-bottom: 18px;
+        }
+        pre code {
+            color: #abb2bf;
+            font-family: "Cascadia Code", "Fira Code", "Consolas", "Courier New", monospace;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        #doc-content code:not(pre code) {
+            background: #f0f4f8 !important;
+            color: #c7254e !important;
+            font-family: "Cascadia Code", "Fira Code", "Consolas", "Courier New", monospace;
+            font-size: 0.9em;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .code-block-wrapper { position: relative; }
+        .copy-code-btn {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #abb2bf;
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: inherit;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+        .copy-code-btn:hover { opacity: 1; background: rgba(255,255,255,0.18); }
+
+        .toolbar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 12px;
+        }
+        .copy-all-btn {
+            background: #3182ce;
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        .copy-all-btn:hover { background: #2b6cb0; }
+
+        #toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e2a3e;
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 8px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        #toast.show { opacity: 1; }
+
+        .footer {
+            margin-top: 48px;
+            padding-top: 18px;
+            border-top: 1px solid #e2e8f0;
+            color: #a0aec0;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .mermaid-text {
+            background: #f6f8fa;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 16px 20px;
+            font-family: "Cascadia Code", "Fira Code", "Consolas", "Courier New", monospace;
+            font-size: 13px;
+            white-space: pre;
+            overflow-x: auto;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 680px) {
+            #doc-container { padding: 20px 14px 40px; }
+            h1 { font-size: 1.5em; }
+            pre { padding: 12px; }
+        }
+
+    </style>
+</head>
+<body>
+<div id="doc-container">
+    <div class="toolbar"><button class="copy-all-btn" onclick="copyFullText()">&#x1F4CB; 复制全文</button></div>
+    <div id="doc-content">
+<h1 id="cetassisttool">CetAssistTool 维护者指南</h1>
+<blockquote>
+<p>作者：CetXiyuan
+文档生成日期：2025-05-11 / 更新：2026-06-29</p>
+</blockquote>
+<hr />
+<h2 id="1">1. 代码风格规范</h2>
+<h3 id="11">1.1 命名规则</h3>
+<table>
+<thead>
+<tr>
+<th>元素</th>
+<th>规则</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>类名</strong></td>
+<td>PascalCase（大驼峰）</td>
+<td><code>MainWindow</code></td>
+</tr>
+<tr>
+<td><strong>成员变量</strong></td>
+<td><code>m_</code> 前缀 + camelCase</td>
+<td><code>m_clipboard</code></td>
+</tr>
+<tr>
+<td><strong>函数</strong></td>
+<td>camelCase（首字母小写）</td>
+<td><code>modeChanged()</code></td>
+</tr>
+<tr>
+<td><strong>槽函数（UI 自动连接）</strong></td>
+<td><code>on_&lt;控件名&gt;_&lt;信号名&gt;()</code></td>
+<td><code>on_clearButton_clicked()</code></td>
+</tr>
+<tr>
+<td><strong>静态函数</strong></td>
+<td>camelCase</td>
+<td><code>setApplicationStartup()</code></td>
+</tr>
+<tr>
+<td><strong>宏/常量</strong></td>
+<td>UPPER_SNAKE_CASE</td>
+<td><code>VER_MAJOR</code>, <code>APP_VERSION</code></td>
+</tr>
+<tr>
+<td><strong>UI 控件名</strong></td>
+<td>camelCase</td>
+<td><code>textEdit</code>, <code>clearButton</code></td>
+</tr>
+<tr>
+<td><strong>文件名</strong></td>
+<td>小写（遵循 Qt 约定）</td>
+<td><code>mainwindow.h</code>, <code>main.cpp</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="12">1.2 缩进与格式</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 缩进：4 个空格（非 Tab）</span>
+<span class="c1">// 大括号：K&amp;R 风格（左括号在行尾）</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">MainWindow::modeChanged</span><span class="p">(</span><span class="n">QClipboard</span><span class="o">::</span><span class="n">Mode</span><span class="w"> </span><span class="n">mode</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m_clipboard</span><span class="o">-&gt;</span><span class="n">ownsClipboard</span><span class="p">())</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">QClipboard</span><span class="o">::</span><span class="n">Clipboard</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">mode</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_clipboard</span><span class="o">-&gt;</span><span class="n">text</span><span class="p">(</span><span class="n">mode</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">text</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">length</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">QString</span><span class="w"> </span><span class="n">dataTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tr</span><span class="p">(</span><span class="s">&quot;[%1]&quot;</span><span class="p">).</span><span class="n">arg</span><span class="p">(</span><span class="n">QDateTime</span><span class="o">::</span><span class="n">currentDateTime</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="n">toString</span><span class="p">(</span><span class="s">&quot;yyyy-MM-ddThh:mm:ss&quot;</span><span class="p">));</span>
+<span class="w">        </span><span class="n">ui</span><span class="o">-&gt;</span><span class="n">textEdit</span><span class="o">-&gt;</span><span class="n">moveCursor</span><span class="p">(</span><span class="n">QTextCursor</span><span class="o">::</span><span class="n">Start</span><span class="p">,</span><span class="w"> </span><span class="n">QTextCursor</span><span class="o">::</span><span class="n">MoveAnchor</span><span class="p">);</span>
+<span class="w">        </span><span class="n">ui</span><span class="o">-&gt;</span><span class="n">textEdit</span><span class="o">-&gt;</span><span class="n">insertHtml</span><span class="p">(</span><span class="n">tr</span><span class="p">(</span><span class="s">&quot;&lt;div&gt;&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;&quot;</span><span class="p">).</span><span class="n">arg</span><span class="p">(</span><span class="n">dataTime</span><span class="p">));</span>
+<span class="w">        </span><span class="n">ui</span><span class="o">-&gt;</span><span class="n">textEdit</span><span class="o">-&gt;</span><span class="n">insertHtml</span><span class="p">(</span><span class="n">tr</span><span class="p">(</span><span class="s">&quot;&lt;pre&gt;%1&lt;/pre&gt;&lt;br&gt;&lt;/div&gt;&quot;</span><span class="p">).</span><span class="n">arg</span><span class="p">(</span><span class="n">text</span><span class="p">.</span><span class="n">toHtmlEscaped</span><span class="p">()));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>要点</strong>：
+- 单行 if 体不加括号，多行加括号
+- 指针/引用符号紧贴类型：<code>QClipboard *const m_clipboard</code>
+- 构造初始化列表每个成员单独一行，以逗号开头（Qt 风格）：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">MainWindow</span><span class="o">::</span><span class="n">MainWindow</span><span class="p">(</span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="n">parent</span><span class="p">)</span>
+<span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="n">QMainWindow</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
+<span class="w">    </span><span class="p">,</span><span class="w"> </span><span class="n">ui</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Ui</span><span class="o">::</span><span class="n">MainWindow</span><span class="p">)</span>
+<span class="w">    </span><span class="p">,</span><span class="w"> </span><span class="n">m_clipboard</span><span class="p">(</span><span class="n">QApplication</span><span class="o">::</span><span class="n">clipboard</span><span class="p">())</span>
+</code></pre></div>
+
+<h3 id="13">1.3 注释风格</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 单行注释：// 后空一格</span>
+<span class="c1">// 调试代码：保留但注释掉，使用 //qDebug() 格式（无空格）</span>
+
+<span class="c1">//qDebug() &lt;&lt; &quot;mode&quot; &lt;&lt; mode &lt;&lt; &quot;ownsClipboard&quot; &lt;&lt; m_clipboard-&gt;ownsClipboard();</span>
+
+<span class="cm">/* 多行注释使用此风格 */</span>
+<span class="cm">/* 支持程序支持高分辨率自动调整 */</span>
+</code></pre></div>
+
+<p><strong>version.h 注释约定</strong>：
+- 每个宏定义上方使用 <code>/* 中文说明 */</code> 格式
+- 版本编码说明使用多行注释块
+- 文件头使用 <code>/** 测试使用 */</code> Doxygen 风格</p>
+<h3 id="14-include">1.4 include 顺序</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 1. 自身头文件</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;mainwindow.h&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ui_mainwindow.h&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;version.h&quot;</span>
+
+<span class="c1">// 2. Qt 头文件</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QDateTime&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QDebug&gt;</span>
+
+<span class="c1">// 3. 其他头文件</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QProcess&gt;</span><span class="c1">  // 注：当前未使用，建议在下次清理时移除此头文件</span>
+</code></pre></div>
+
+<h3 id="15">1.5 字符串处理</h3>
+<ul>
+<li>用户可见字符串必须用 <code>tr()</code> 包裹（国际化准备）</li>
+<li>宏字符串直接使用：<code>tr(CETASSISTTOOL_VERSION)</code></li>
+<li>格式化使用 <code>QString::arg()</code>：<code>tr("[%1]").arg(dataTime)</code></li>
+</ul>
+<hr />
+<h2 id="2">2. 版本控制工作流</h2>
+<h3 id="21">2.1 分支策略</h3>
+<table>
+<thead>
+<tr>
+<th>分支</th>
+<th>用途</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>master</code></td>
+<td>当前主分支</td>
+<td>开发与发布合并在此分支</td>
+</tr>
+<tr>
+<td><code>main</code></td>
+<td>备用主分支</td>
+<td>备选主线</td>
+</tr>
+</tbody>
+</table>
+<p>实际使用中提交直接在 <code>master</code> 分支进行。</p>
+<h3 id="22-commit">2.2 Commit 消息格式</h3>
+<p>参考现有提交历史：</p>
+<div class="codehilite"><pre><span></span><code>&lt;类型&gt;: &lt;简短描述&gt;
+
+类型包括：
+  Added:    新增功能/文件
+  Updated:  更新已有功能
+  Fixed:    修复 bug
+  Changed:  变更现有行为
+  Removed:  移除功能/文件
+  Refactored: 重构
+  Technical: 技术性变更（构建系统、依赖等）
+
+示例：
+  Added: 添加 .gitattributes 文件(git 属性文件)
+  Updated: 更新剪贴板过滤逻辑
+  Fixed: 修复高 DPI 下窗口显示异常
+  Technical: 引入 CMake 编译方式支持
+</code></pre></div>
+
+<h3 id="23">2.3 标签管理</h3>
+<p>发布版本打标签：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 打标签</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v1.1.2<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Release version 1.1.2&quot;</span>
+
+<span class="c1"># 推送标签</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>v1.1.2
+</code></pre></div>
+
+<hr />
+<h2 id="3">3. 变更历史</h2>
+<p>所有重要的变更都记录在此。格式基于 <a href="https://keepachangelog.com/zh-CN/1.0.0/">Keep a Changelog</a>，版本号遵循<a href="https://semver.org/lang/zh-CN/">语义化版本</a>。</p>
+<h3 id="v112-2025-06-16">[V1.1.2] - 2025-06-16</h3>
+<p><strong>Changed</strong>
+- 更新 SSL 相关的运行库</p>
+<h3 id="v111-2024-11-17">[V1.1.1] - 2024-11-17</h3>
+<p><strong>Added</strong>
+- 支持高分辨率自动调整 (High DPI Scaling)
+- 添加 .gitattributes 文件</p>
+<p><strong>Changed</strong>
+- 迁移到 Qt 5.15.2 内核 (MinGW 81_32位编译器)
+- 去除 Qt 5.15.2 下的编译警告</p>
+<p><strong>Technical</strong>
+- 引入 CMake 编译方式支持
+- CetAssistTool.pro 中添加 version.h 头文件</p>
+<h3 id="v110-2024-10-06">[V1.1.0] - 2024-10-06</h3>
+<p><strong>Changed</strong>
+- 迁移到 Qt 5.15.2 内核 (MinGW 81_32位编译器)
+- 更新版本管理系统</p>
+<p><strong>Technical</strong>
+- 引入 CMake 构建支持</p>
+<h3 id="v103-2024">[V1.0.3] - 2024</h3>
+<p><strong>Fixed</strong>
+- 更新 version.h 版本信息</p>
+<h3 id="v102-2024">[V1.0.2] - 2024</h3>
+<p><strong>Added</strong>
+- 添加"清除"按钮功能，一键清空历史记录
+- 添加大于 1MB 的文本数据过滤，避免内存占用过大</p>
+<h3 id="v101-2024">[V1.0.1] - 2024（首次发布）</h3>
+<p><strong>Added</strong>
+- 系统托盘最小化功能
+- 剪贴板文本自动监听与记录
+- 开机自启动支持
+- 单实例运行检测</p>
+<h3 id="_1">版本标签对照</h3>
+<table>
+<thead>
+<tr>
+<th>标签</th>
+<th>提交</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1.0.1</td>
+<td>903569f</td>
+<td>首次发布</td>
+</tr>
+<tr>
+<td>V1.0.2</td>
+<td>813f99b</td>
+<td>添加清除功能</td>
+</tr>
+<tr>
+<td>V1.0.3</td>
+<td>f05dee8</td>
+<td>版本信息更新</td>
+</tr>
+<tr>
+<td>V1.1.0</td>
+<td>9d1d1fe</td>
+<td>Qt 5.15.2迁移</td>
+</tr>
+<tr>
+<td>V1.1.1</td>
+<td>d4623c2</td>
+<td>高 DPI 支持</td>
+</tr>
+<tr>
+<td>V1.1.2</td>
+<td>0e00d5a</td>
+<td>SSL 库更新</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4">4. 测试方法</h2>
+<h3 id="41">4.1 手动测试流程</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 程序启动</td>
+<td>双击运行 CetAssistTool.exe</td>
+<td>程序最小化到系统托盘，无可见窗口</td>
+</tr>
+<tr>
+<td>2. 还原窗口</td>
+<td>左键单击托盘图标</td>
+<td>窗口正常显示，标题包含版本号</td>
+</tr>
+<tr>
+<td>3. 复制文本</td>
+<td>在任意程序中选中文本并 Ctrl+C</td>
+<td>窗口中以 <code>[时间戳]</code> + 文本格式显示</td>
+</tr>
+<tr>
+<td>4. 多次复制</td>
+<td>连续复制多段不同文本</td>
+<td>新记录出现在顶部，按时间倒序排列</td>
+</tr>
+<tr>
+<td>5. 自身复制过滤</td>
+<td>在 CetAssistTool 窗口中选择文本并 Ctrl+C</td>
+<td>不会重复记录</td>
+</tr>
+<tr>
+<td>6. 大文本过滤</td>
+<td>复制超过 1MB 的文本</td>
+<td>不会记录（防止卡顿）</td>
+</tr>
+<tr>
+<td>7. 清除按钮</td>
+<td>点击"清除"按钮</td>
+<td>QTextEdit 清空</td>
+</tr>
+<tr>
+<td>8. 关闭窗口</td>
+<td>点击窗口右上角 X</td>
+<td>窗口隐藏到托盘，程序不退出</td>
+</tr>
+<tr>
+<td>9. 退出程序</td>
+<td>右键托盘图标 → 退出</td>
+<td>程序完全退出，托盘图标消失</td>
+</tr>
+<tr>
+<td>10. 单实例检测</td>
+<td>再次双击运行 exe</td>
+<td>弹出警告框</td>
+</tr>
+<tr>
+<td>11. 开机自启</td>
+<td>重启计算机</td>
+<td>程序随系统自动启动</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42">4.2 单实例检测测试</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 启动第一个实例</span>
+CetAssistTool.exe
+
+<span class="c1"># 尝试启动第二个实例（应弹出警告框）</span>
+CetAssistTool.exe
+</code></pre></div>
+
+<h3 id="43">4.3 注册表自启验证</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 检查注册表键值</span>
+reg<span class="w"> </span>query<span class="w"> </span><span class="s2">&quot;HKCU\Software\Microsoft\Windows\CurrentVersion\Run&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>findstr<span class="w"> </span>CetAssistTool
+</code></pre></div>
+
+<h3 id="44">4.4 单元测试</h3>
+<p>项目当前不包含单元测试框架。核心逻辑（<code>modeChanged</code> 中的过滤逻辑）适合添加单元测试，建议方向：</p>
+<ul>
+<li>使用 Qt Test（<code>QTestLib</code>）框架</li>
+<li>测试 <code>ownsClipboard()</code> 过滤：模拟剪贴板内容来自本程序</li>
+<li>测试大小限制：构造不同大小的文本输入</li>
+<li>测试 HTML 转义：验证 <code>toHtmlEscaped()</code> 对 <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code> 的处理</li>
+</ul>
+<hr />
+<h2 id="5">5. 调试技巧</h2>
+<h3 id="51-qdebug">5.1 qDebug() 输出</h3>
+<p>代码中已预留调试输出行（被注释掉），取消注释即可启用：</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">MainWindow::modeChanged</span><span class="p">(</span><span class="n">QClipboard</span><span class="o">::</span><span class="n">Mode</span><span class="w"> </span><span class="n">mode</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">qDebug</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;mode&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;ownsClipboard&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">m_clipboard</span><span class="o">-&gt;</span><span class="n">ownsClipboard</span><span class="p">();</span>
+<span class="w">    </span><span class="c1">// ...</span>
+<span class="w">    </span><span class="n">qDebug</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;text&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">text</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>查看调试输出</strong>：</p>
+<ul>
+<li><strong>Qt Creator 运行</strong>：输出显示在 "Application Output" 面板</li>
+<li><strong>命令行运行</strong>：输出到控制台（需以 Debug 模式编译）</li>
+<li><strong>Release 模式</strong>：默认不输出 qDebug，可通过以下方式启用：</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="c1">// main.cpp 开头添加（需要 #include &lt;QFile&gt;）</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QtDebug&gt;</span>
+<span class="n">qInstallMessageHandler</span><span class="p">([](</span><span class="n">QtMsgType</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">QMessageLogContext</span><span class="w"> </span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="n">msg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">QFile</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="s">&quot;CetAssistTool.log&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">f</span><span class="p">.</span><span class="n">open</span><span class="p">(</span><span class="n">QIODevice</span><span class="o">::</span><span class="n">Append</span><span class="p">);</span>
+<span class="w">    </span><span class="n">f</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">msg</span><span class="p">.</span><span class="n">toUtf8</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<h3 id="52">5.2 日志输出到文件</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 将下面的代码加到 QApplication a(argc, argv); 之后</span>
+<span class="c1">// 需要 #include &lt;QFile&gt;、#include &lt;QTextStream&gt; 和 #include &lt;QDateTime&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">myMessageOutput</span><span class="p">(</span><span class="n">QtMsgType</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">QMessageLogContext</span><span class="w"> </span><span class="o">&amp;</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="n">msg</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QString</span><span class="p">(</span><span class="s">&quot;[%1] %2&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">arg</span><span class="p">(</span><span class="n">QDateTime</span><span class="o">::</span><span class="n">currentDateTime</span><span class="p">().</span><span class="n">toString</span><span class="p">(</span><span class="s">&quot;yyyy-MM-dd hh:mm:ss.zzz&quot;</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="n">arg</span><span class="p">(</span><span class="n">msg</span><span class="p">);</span>
+<span class="w">    </span><span class="n">QFile</span><span class="w"> </span><span class="n">outFile</span><span class="p">(</span><span class="n">QApplication</span><span class="o">::</span><span class="n">applicationDirPath</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;/debug.log&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">outFile</span><span class="p">.</span><span class="n">open</span><span class="p">(</span><span class="n">QIODevice</span><span class="o">::</span><span class="n">Append</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">QIODevice</span><span class="o">::</span><span class="n">Text</span><span class="p">);</span>
+<span class="w">    </span><span class="n">QTextStream</span><span class="w"> </span><span class="n">ts</span><span class="p">(</span><span class="o">&amp;</span><span class="n">outFile</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ts</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">qInstallMessageHandler</span><span class="p">(</span><span class="n">myMessageOutput</span><span class="p">);</span>
+</code></pre></div>
+
+<h3 id="53">5.3 调试工具推荐</h3>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Qt Creator 调试器</strong></td>
+<td>断点、变量查看</td>
+<td>F5 启动调试，F9 设断点，F10 单步跳过</td>
+</tr>
+<tr>
+<td><strong>DebugView (Sysinternals)</strong></td>
+<td>捕获 <code>OutputDebugString</code> 输出</td>
+<td>适合 Release 模式调试</td>
+</tr>
+<tr>
+<td><strong>Process Explorer</strong></td>
+<td>查看进程 DLL 加载</td>
+<td>诊断 DLL 缺失问题</td>
+</tr>
+<tr>
+<td><strong>虚拟剪贴板工具</strong></td>
+<td>模拟复制操作</td>
+<td>编写脚本批量复制文本进行压力测试</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54">5.4 常见调试场景</h3>
+<p><strong>场景一：剪贴板信号不触发</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="n">qDebug</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;modeChanged called, mode=&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">mode</span><span class="p">;</span>
+<span class="c1">// 检查信号是否正确连接</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">connected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">connect</span><span class="p">(</span><span class="n">m_clipboard</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">QClipboard</span><span class="o">::</span><span class="n">changed</span><span class="p">,</span>
+<span class="w">                         </span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">MainWindow</span><span class="o">::</span><span class="n">modeChanged</span><span class="p">);</span>
+<span class="n">qDebug</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;signal connected:&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">connected</span><span class="p">;</span>
+</code></pre></div>
+
+<p><strong>场景二：文本被意外过滤</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">MainWindow::modeChanged</span><span class="p">(</span><span class="n">QClipboard</span><span class="o">::</span><span class="n">Mode</span><span class="w"> </span><span class="n">mode</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">qDebug</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;=== modeChanged ===&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="n">qDebug</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;ownsClipboard:&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">m_clipboard</span><span class="o">-&gt;</span><span class="n">ownsClipboard</span><span class="p">();</span>
+<span class="w">    </span><span class="n">qDebug</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;mode:&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;(Clipboard=&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">QClipboard</span><span class="o">::</span><span class="n">Clipboard</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;)&quot;</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m_clipboard</span><span class="o">-&gt;</span><span class="n">ownsClipboard</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">qDebug</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;SKIP: owns clipboard&quot;</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">QClipboard</span><span class="o">::</span><span class="n">Clipboard</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">mode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">qDebug</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;SKIP: not Clipboard mode&quot;</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_clipboard</span><span class="o">-&gt;</span><span class="n">text</span><span class="p">(</span><span class="n">mode</span><span class="p">);</span>
+<span class="w">    </span><span class="n">qDebug</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;text length:&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">length</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;isEmpty:&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<hr />
+<h2 id="6">6. 发布流程</h2>
+<h3 id="61">6.1 标准发布流程</h3>
+<div class="codehilite"><pre><span></span><code>步骤 1: 更新版本号
+  ├─ 编辑 CetAssistTool/version.h
+  │   ├─ 更新 VER_MAJOR / VER_MINOR / VER_MICRO
+  │   ├─ 更新 RELEASE_DATE (如有需要)
+  │   └─ 确认 IS_RELEASE_VERSION = 1
+  └─ 编辑 CetAssistTool-Setup/CetAssistTool.iss
+      └─ 更新 #define MyAppVersion
+
+步骤 2: 编译
+  └─ Qt Creator 中 Release 模式构建 (Ctrl+B)
+
+步骤 3: 部署依赖
+  ├─ 创建 CetAssistTool-Release/ 目录
+  ├─ 复制 CetAssistTool.exe 到 Release 目录
+  └─ 运行 windeployqt CetAssistTool.exe
+
+步骤 4: 打包安装程序
+  ├─ 检查 CetAssistTool.iss 中的源路径
+  └─ Inno Setup Compiler 编译 .iss
+
+步骤 5: 打标签
+  ├─ git tag -a v1.1.2 -m &quot;Release version 1.1.2&quot;
+  └─ git push origin v1.1.2
+
+步骤 6: 提交版本变更
+  ├─ git add CetAssistTool/version.h CetAssistTool-Setup/CetAssistTool.iss
+  ├─ git commit -m &quot;Updated: 发布版本 v1.1.2&quot;
+  └─ git push
+</code></pre></div>
+
+<h3 id="62">6.2 补丁版发布</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// version.h 中设置</span>
+<span class="cp">#define IS_RELEASE_VERSION      ( 0 )    </span><span class="c1">// 标记为非正式版</span>
+<span class="cp">#define PATCH_PACKET            &quot;9201&quot;   </span><span class="c1">// 设置补丁包号（月+日+序号）</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="c1">// CetAssistTool.iss 中修改</span>
+#<span class="n">define</span><span class="w"> </span><span class="n">MyVersionTip</span><span class="w"> </span><span class="s">&quot;Patch&quot;</span>
+</code></pre></div>
+
+<h3 id="63-windeployqt">6.3 windeployqt 命令参考</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 基本部署（仅收集依赖 DLL）</span>
+windeployqt<span class="w"> </span>CetAssistTool.exe
+
+<span class="c1"># 部署时不包含编译器运行时（如果目标机器已安装）</span>
+windeployqt<span class="w"> </span>--no-compiler-runtime<span class="w"> </span>CetAssistTool.exe
+
+<span class="c1"># 部署时包含调试信息</span>
+windeployqt<span class="w"> </span>--debug<span class="w"> </span>CetAssistTool.exe
+
+<span class="c1"># 强制重新部署所有文件（即使已存在）</span>
+windeployqt<span class="w"> </span>--force<span class="w"> </span>CetAssistTool.exe
+</code></pre></div>
+
+<h3 id="64">6.4 发布清单检查</h3>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>版本号一致</td>
+<td>比对 version.h 中三阶版本号与 .iss 中的 MyAppVersion</td>
+</tr>
+<tr>
+<td>发布类型正确</td>
+<td>确认 IS_RELEASE_VERSION 和 MyVersionTip 匹配</td>
+</tr>
+<tr>
+<td>Release 目录 DLL 完整</td>
+<td>运行 <code>windeployqt --list</code> 检查缺少的库</td>
+</tr>
+<tr>
+<td>安装包能正常安装</td>
+<td>在干净虚拟机或另一台机器上测试安装</td>
+</tr>
+<tr>
+<td>安装后程序能运行</td>
+<td>启动 → 复制文本 → 验证记录 → 退出</td>
+</tr>
+<tr>
+<td>图标正常显示</td>
+<td>检查 exe 图标和托盘图标</td>
+</tr>
+<tr>
+<td>单实例检测正常</td>
+<td>启动两个实例验证警告框</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7">7. 常见修改场景示例</h2>
+<h3 id="71">7.1 如何修改文本大小限制</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// mainwindow.cpp modeChanged() 中修改</span>
+
+<span class="c1">// 修改前：</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">text</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">length</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="c1">// 修改后（512KB）：</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">text</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">length</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">512</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+
+<span class="c1">// 或者改为可配置宏（在 version.h 中定义）：</span>
+<span class="cp">#define MAX_CLIPBOARD_TEXT_SIZE     (512 * 1024)</span>
+
+<span class="c1">// mainwindow.cpp:</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">text</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">length</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MAX_CLIPBOARD_TEXT_SIZE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</code></pre></div>
+
+<h3 id="72">7.2 如何增加"开机自启"开关</h3>
+<p><strong>步骤 1</strong>：在 <code>mainwindow.ui</code> 中添加一个 <code>QCheckBox</code>（通过 Qt Designer）。</p>
+<p><strong>步骤 2</strong>：在 <code>MainWindow</code> 中添加对应的槽函数：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// mainwindow.h 中添加</span>
+<span class="k">private</span><span class="w"> </span><span class="n">slots</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">on_autoStartCheckBox_toggled</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">checked</span><span class="p">);</span>
+
+<span class="c1">// mainwindow.cpp 中实现</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QSettings&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QDir&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">MainWindow::on_autoStartCheckBox_toggled</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">checked</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="n">appName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QApplication</span><span class="o">::</span><span class="n">applicationName</span><span class="p">();</span>
+<span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="n">appPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QDir</span><span class="o">::</span><span class="n">toNativeSeparators</span><span class="p">(</span><span class="n">QApplication</span><span class="o">::</span><span class="n">applicationFilePath</span><span class="p">());</span>
+<span class="w">    </span><span class="n">QSettings</span><span class="w"> </span><span class="n">settings</span><span class="p">(</span>
+<span class="w">        </span><span class="s">&quot;HKEY_CURRENT_USER</span><span class="se">\\</span><span class="s">Software</span><span class="se">\\</span><span class="s">Microsoft</span><span class="se">\\</span><span class="s">Windows</span><span class="se">\\</span><span class="s">CurrentVersion</span><span class="se">\\</span><span class="s">Run&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">QSettings</span><span class="o">::</span><span class="n">NativeFormat</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">checked</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">settings</span><span class="p">.</span><span class="n">setValue</span><span class="p">(</span><span class="n">appName</span><span class="p">,</span><span class="w"> </span><span class="n">appPath</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">settings</span><span class="p">.</span><span class="n">remove</span><span class="p">(</span><span class="n">appName</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>步骤 3</strong>：将 <code>main.cpp</code> 中的强制自启调用注释掉。</p>
+<h3 id="73">7.3 如何修改窗口默认大小</h3>
+<div class="codehilite"><pre><span></span><code><span class="cm">&lt;!-- mainwindow.ui 中修改 geometry 属性 --&gt;</span>
+<span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;geometry&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;rect&gt;</span>
+<span class="w">    </span><span class="nt">&lt;x&gt;</span>0<span class="nt">&lt;/x&gt;</span>
+<span class="w">    </span><span class="nt">&lt;y&gt;</span>0<span class="nt">&lt;/y&gt;</span>
+<span class="w">    </span><span class="nt">&lt;width&gt;</span>800<span class="nt">&lt;/width&gt;</span><span class="w">   </span><span class="cm">&lt;!-- 原 641 → 800 --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;height&gt;</span>400<span class="nt">&lt;/height&gt;</span><span class="w">  </span><span class="cm">&lt;!-- 原 277 → 400 --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/rect&gt;</span>
+<span class="nt">&lt;/property&gt;</span>
+</code></pre></div>
+
+<h3 id="74">7.4 如何修改显示字体</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// mainwindow.cpp 构造函数中</span>
+<span class="c1">// 修改前：</span>
+<span class="n">ui</span><span class="o">-&gt;</span><span class="n">textEdit</span><span class="o">-&gt;</span><span class="n">setFont</span><span class="p">(</span><span class="n">QFont</span><span class="p">(</span><span class="s">&quot;Microsoft YaHei&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">));</span>
+
+<span class="c1">// 修改为等宽字体（更好的代码片段显示效果）：</span>
+<span class="n">ui</span><span class="o">-&gt;</span><span class="n">textEdit</span><span class="o">-&gt;</span><span class="n">setFont</span><span class="p">(</span><span class="n">QFont</span><span class="p">(</span><span class="s">&quot;Consolas&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">));</span>
+
+<span class="c1">// 修改为系统默认等宽字体：</span>
+<span class="n">ui</span><span class="o">-&gt;</span><span class="n">textEdit</span><span class="o">-&gt;</span><span class="n">setFont</span><span class="p">(</span><span class="n">QFont</span><span class="p">(</span><span class="s">&quot;Courier New&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">));</span>
+</code></pre></div>
+
+<h3 id="75">7.5 如何修改时间戳格式</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// mainwindow.cpp modeChanged() 中修改 toString 格式</span>
+
+<span class="c1">// 修改前（12小时制，hh）：</span>
+<span class="p">.</span><span class="n">toString</span><span class="p">(</span><span class="s">&quot;yyyy-MM-ddThh:mm:ss&quot;</span><span class="p">)</span>
+
+<span class="c1">// 修改为 24 小时制：</span>
+<span class="p">.</span><span class="n">toString</span><span class="p">(</span><span class="s">&quot;yyyy-MM-dd HH:mm:ss&quot;</span><span class="p">)</span>
+
+<span class="c1">// 修改为带毫秒：</span>
+<span class="p">.</span><span class="n">toString</span><span class="p">(</span><span class="s">&quot;yyyy-MM-dd HH:mm:ss.zzz&quot;</span><span class="p">)</span>
+
+<span class="c1">// 修改为简洁格式：</span>
+<span class="p">.</span><span class="n">toString</span><span class="p">(</span><span class="s">&quot;MM-dd HH:mm:ss&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="76">7.6 如何增加托盘菜单项</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// mainwindow.cpp 构造函数中，在现有托盘菜单代码后添加：</span>
+
+<span class="n">QMenu</span><span class="w"> </span><span class="o">*</span><span class="n">menu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">QMenu</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+
+<span class="c1">// 新增：显示主窗口</span>
+<span class="n">menu</span><span class="o">-&gt;</span><span class="n">addAction</span><span class="p">(</span><span class="n">tr</span><span class="p">(</span><span class="s">&quot;显示主窗口&quot;</span><span class="p">),</span><span class="w"> </span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">=</span><span class="p">]()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">showNormal</span><span class="p">();</span>
+<span class="w">    </span><span class="n">activateWindow</span><span class="p">();</span>
+<span class="p">});</span>
+
+<span class="c1">// 新增：清空记录</span>
+<span class="n">menu</span><span class="o">-&gt;</span><span class="n">addAction</span><span class="p">(</span><span class="n">tr</span><span class="p">(</span><span class="s">&quot;清空记录&quot;</span><span class="p">),</span><span class="w"> </span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">=</span><span class="p">]()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ui</span><span class="o">-&gt;</span><span class="n">textEdit</span><span class="o">-&gt;</span><span class="n">clear</span><span class="p">();</span>
+<span class="p">});</span>
+
+<span class="n">menu</span><span class="o">-&gt;</span><span class="n">addSeparator</span><span class="p">();</span>
+
+<span class="c1">// 原有：退出</span>
+<span class="n">menu</span><span class="o">-&gt;</span><span class="n">addAction</span><span class="p">(</span><span class="n">tr</span><span class="p">(</span><span class="s">&quot;退出&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">qApp</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">QApplication</span><span class="o">::</span><span class="n">quit</span><span class="p">);</span>
+</code></pre></div>
+
+<h3 id="77">7.7 如何修改记录插入位置</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// mainwindow.cpp modeChanged() 中</span>
+
+<span class="c1">// 当前：插入到头部（最新的在上面）</span>
+<span class="n">ui</span><span class="o">-&gt;</span><span class="n">textEdit</span><span class="o">-&gt;</span><span class="n">moveCursor</span><span class="p">(</span><span class="n">QTextCursor</span><span class="o">::</span><span class="n">Start</span><span class="p">,</span><span class="w"> </span><span class="n">QTextCursor</span><span class="o">::</span><span class="n">MoveAnchor</span><span class="p">);</span>
+<span class="n">ui</span><span class="o">-&gt;</span><span class="n">textEdit</span><span class="o">-&gt;</span><span class="n">insertHtml</span><span class="p">(...);</span>
+
+<span class="c1">// 改为：追加到末尾（最新的在下面）</span>
+<span class="n">ui</span><span class="o">-&gt;</span><span class="n">textEdit</span><span class="o">-&gt;</span><span class="n">moveCursor</span><span class="p">(</span><span class="n">QTextCursor</span><span class="o">::</span><span class="n">End</span><span class="p">,</span><span class="w"> </span><span class="n">QTextCursor</span><span class="o">::</span><span class="n">MoveAnchor</span><span class="p">);</span>
+<span class="n">ui</span><span class="o">-&gt;</span><span class="n">textEdit</span><span class="o">-&gt;</span><span class="n">insertHtml</span><span class="p">(...);</span>
+</code></pre></div>
+
+<h3 id="78">7.8 如何增加持久化存储</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// mainwindow.h 中添加</span>
+<span class="k">protected</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">closeEvent</span><span class="p">(</span><span class="n">QCloseEvent</span><span class="w"> </span><span class="o">*</span><span class="n">event</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+
+<span class="c1">// mainwindow.cpp 中实现</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QFile&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QTextStream&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">MainWindow::closeEvent</span><span class="p">(</span><span class="n">QCloseEvent</span><span class="w"> </span><span class="o">*</span><span class="n">event</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">QFile</span><span class="w"> </span><span class="n">file</span><span class="p">(</span><span class="n">QApplication</span><span class="o">::</span><span class="n">applicationDirPath</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;/clipboard_history.html&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">file</span><span class="p">.</span><span class="n">open</span><span class="p">(</span><span class="n">QIODevice</span><span class="o">::</span><span class="n">WriteOnly</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">QIODevice</span><span class="o">::</span><span class="n">Text</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">QTextStream</span><span class="w"> </span><span class="n">out</span><span class="p">(</span><span class="o">&amp;</span><span class="n">file</span><span class="p">);</span>
+<span class="w">        </span><span class="n">out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">ui</span><span class="o">-&gt;</span><span class="n">textEdit</span><span class="o">-&gt;</span><span class="n">toHtml</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">QMainWindow</span><span class="o">::</span><span class="n">closeEvent</span><span class="p">(</span><span class="n">event</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// 构造函数中恢复</span>
+<span class="n">MainWindow</span><span class="o">::</span><span class="n">MainWindow</span><span class="p">(</span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="n">parent</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">...</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// ... 原有初始化代码 ...</span>
+<span class="w">    </span><span class="n">QFile</span><span class="w"> </span><span class="n">file</span><span class="p">(</span><span class="n">QApplication</span><span class="o">::</span><span class="n">applicationDirPath</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;/clipboard_history.html&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">file</span><span class="p">.</span><span class="n">open</span><span class="p">(</span><span class="n">QIODevice</span><span class="o">::</span><span class="n">ReadOnly</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">QIODevice</span><span class="o">::</span><span class="n">Text</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ui</span><span class="o">-&gt;</span><span class="n">textEdit</span><span class="o">-&gt;</span><span class="n">setHtml</span><span class="p">(</span><span class="n">file</span><span class="p">.</span><span class="n">readAll</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="79">7.9 如何增加对图片剪贴板的支持</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// mainwindow.cpp modeChanged() 中，在文本处理之后添加：</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">QMimeData</span><span class="w"> </span><span class="o">*</span><span class="n">mimeData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_clipboard</span><span class="o">-&gt;</span><span class="n">mimeData</span><span class="p">(</span><span class="n">mode</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mimeData</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">mimeData</span><span class="o">-&gt;</span><span class="n">hasImage</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">QImage</span><span class="w"> </span><span class="n">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">qvariant_cast</span><span class="o">&lt;</span><span class="n">QImage</span><span class="o">&gt;</span><span class="p">(</span><span class="n">mimeData</span><span class="o">-&gt;</span><span class="n">imageData</span><span class="p">());</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">image</span><span class="p">.</span><span class="n">isNull</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">QTextCursor</span><span class="w"> </span><span class="n">cursor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ui</span><span class="o">-&gt;</span><span class="n">textEdit</span><span class="o">-&gt;</span><span class="n">textCursor</span><span class="p">();</span>
+<span class="w">        </span><span class="n">cursor</span><span class="p">.</span><span class="n">movePosition</span><span class="p">(</span><span class="n">QTextCursor</span><span class="o">::</span><span class="n">Start</span><span class="p">);</span>
+<span class="w">        </span><span class="n">cursor</span><span class="p">.</span><span class="n">insertText</span><span class="p">(</span><span class="n">tr</span><span class="p">(</span><span class="s">&quot;[%1] 图片:</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">arg</span><span class="p">(</span><span class="n">QDateTime</span><span class="o">::</span><span class="n">currentDateTime</span><span class="p">().</span><span class="n">toString</span><span class="p">(</span><span class="s">&quot;yyyy-MM-dd hh:mm:ss&quot;</span><span class="p">)));</span>
+<span class="w">        </span><span class="n">cursor</span><span class="p">.</span><span class="n">insertImage</span><span class="p">(</span><span class="n">QImage</span><span class="p">(</span><span class="n">image</span><span class="p">).</span><span class="n">scaledToWidth</span><span class="p">(</span><span class="mi">400</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="710-patch">7.10 如何生成 Patch 补丁包</h3>
+<ol>
+<li>修改 <code>version.h</code>：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="cp">#define IS_RELEASE_VERSION      ( 0 )    </span><span class="c1">// 非正式版</span>
+<span class="cp">#define PATCH_PACKET            &quot;062901&quot; </span><span class="c1">// 日期+序号</span>
+</code></pre></div>
+
+<ol>
+<li>编译、部署（同标准流程）</li>
+<li>修改 <code>.iss</code>：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>#define MyAppVersion &quot;1.1.2.062901&quot;
+#define MyVersionTip &quot;Patch&quot;
+</code></pre></div>
+
+<ol>
+<li>编译 Inno Setup 脚本</li>
+</ol>
+<p>输出文件名：<code>CetAssistTool-Setup-Patch-V1.1.2.062901.exe</code></p>
+<hr />
+<p><em>文档由 Claude Code 自动生成</em></p>
+    </div>
+    <div class="footer">&#x1F4C4; 文档转换 &middot; 笔名 CetXiyuan</div>
+</div>
+<div id="toast"></div>
+<script>
+
+    hljs.highlightAll();
+
+    document.querySelectorAll('#doc-content pre').forEach(function(pre) {
+        var wrapper = document.createElement('div');
+        wrapper.className = 'code-block-wrapper';
+        pre.parentNode.insertBefore(wrapper, pre);
+        wrapper.appendChild(pre);
+
+        var btn = document.createElement('button');
+        btn.className = 'copy-code-btn';
+        btn.innerHTML = '&#x1F4CB; \u590d\u5236';
+        btn.onclick = function() {
+            var code = pre.querySelector('code') || pre;
+            navigator.clipboard.writeText(code.textContent).then(function() {
+                showToast('&#x2705; \u5df2\u590d\u5236\u4ee3\u7801\u5757');
+            });
+        };
+        wrapper.appendChild(btn);
+    });
+
+    function copyFullText() {
+        var content = document.getElementById('doc-content');
+        navigator.clipboard.writeText(content.innerText).then(function() {
+            showToast('&#x2705; \u5df2\u590d\u5236\u5168\u6587');
+        });
+    }
+
+    function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.innerHTML = msg;
+        t.classList.add('show');
+        setTimeout(function() { t.classList.remove('show'); }, 2000);
+    }
+
+</script>
+</body>
+</html>
