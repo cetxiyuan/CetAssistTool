@@ -1,0 +1,42 @@
+docs/CetAssistTool_API参考.md
+  s_8c15b17276b564::t_bdd8fc7e00c238 211
+  s_8c15b17276b564::t_fd36645b65ca46 4
+  s_8c15b17276b564::t_2acf73a36a3441 194
+docs/CetAssistTool_架构设计.md
+  s_8c15b17276b564::t_22764adb8a17e6 148
+  s_8c15b17276b564::t_c54911f5c876e9 432-433,439-440
+  s_8c15b17276b564::t_d1c1bd845cac50 4
+  s_8c15b17276b564::t_28e209d3190833 308
+  s_8c15b17276b564::t_d3e9709ffc38d5 312
+docs/CetAssistTool_维护者指南.md
+  s_8c15b17276b564::t_41faef63c2948b 4
+docs/CetAssistTool_构建与运行指南.md
+  s_8c15b17276b564::t_7d31d0ff1e2a75 4
+  s_8c15b17276b564::t_435d4358465af9 62
+  s_8c15b17276b564::t_56a96a061e5ade 282
+  s_8c15b17276b564::t_0ceeb67a77d714 409
+docs/html/CetAssistTool_API参考.html
+  s_8c15b17276b564::t_56096aa24db378 212,494,565-566
+docs/html/CetAssistTool_构建与运行指南.html
+  s_8c15b17276b564::t_d6c6ce46ae202b 212,335,551,724
+docs/html/CetAssistTool_架构设计.html
+  s_8c15b17276b564::t_9b782ce468bbfb 212,403,633-634,654,780-781,788-789
+docs/html/CetAssistTool_维护者指南.html
+  s_8c15b17276b564::t_bf88887282179f 212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "eb919c7dfdf3e4d04cd3f54603ea46ee8816391f",
+  "prompts": {},
+  "sessions": {
+    "s_8c15b17276b564": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ec1b70b-2a94-4cfc-9cfe-ef03d633d6ea",
+        "model": "deepseek-v4-pro"
+      },
+      "human_author": "cetxiyuan <zhengjianyu@yaxon.com>"
+    }
+  }
+}
