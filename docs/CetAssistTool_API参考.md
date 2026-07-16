@@ -1,7 +1,7 @@
 # CetAssistTool API 参考
 
 > 作者：CetXiyuan
-> 文档生成日期：2025-05-11 / 更新：2026-06-29
+> 文档生成日期：2025-05-11 / 更新：2026-07-16
 
 ---
 
@@ -191,7 +191,7 @@ QMainWindow
 
 | 宏 | 示例值 | 说明 |
 |----|--------|------|
-| `APP_VERSION` | `"1.1.2"` | 三阶版本字符串。正式版为 `"1.1.2"`；补丁版为 `"1.1.2.9201"`（附加补丁包号） |
+| `APP_VERSION` | `"1.1.2"` | 三阶版本字符串。正式版为 `"1.1.2"`；补丁版会在末尾附加补丁包号 |
 | `TIP_VERSION` | `"(CXYQK5152.CAST110.F622)"` | 发布日期编码。正式版（`IS_RELEASE_VERSION=1`）为日期编码；补丁版（`IS_RELEASE_VERSION=0`）为 `"日期编码 Patch-补丁号"` |
 | `VERSION_CHECK(major, minor, micro)` | `((major<<16)\|(minor<<8)\|(micro<<0))` | 版本号数值比较宏 |
 | `VERSION_STRING(major, minor, micro)` | `"1.1.2"` | 将三数字转为点分版本字符串 |
@@ -208,7 +208,7 @@ QMainWindow
 | `PRODUCT_NAME` | `"CetAssistTool110"` | 产品名称（含大版本号） |
 | `ORGANIZATION_DOMAIN` | `"https://www.cetxiyuan.com/"` | 组织域名 |
 | `RELEASE_DATE` | `"(CXYQK5152.CAST110.F622)"` | 发布日期编码 |
-| `PATCH_PACKET` | `"9201"` | 补丁包号（月+日+序号） |
+| `PATCH_PACKET` | 补丁包号（月+日+序号），非正式版时启用，值随每次补丁发布变化 |
 | `PRODUCT_ICON` | `"images/favorite.ico"` | 图标路径 |
 
 ### 4.4 Windows 版本资源宏

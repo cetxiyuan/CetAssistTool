@@ -1,7 +1,7 @@
 # CetAssistTool 构建与运行指南
 
 > 作者：CetXiyuan
-> 文档生成日期：2025-05-11 / 更新：2026-06-29
+> 文档生成日期：2025-05-11 / 更新：2026-07-16
 
 ---
 
@@ -59,7 +59,7 @@ CetAssistTool 是一款轻量级的 Windows 剪贴板历史记录工具。它能
 
 ### 3.1 安装步骤
 
-1. 双击运行安装程序 `CetAssistTool-Setup-Release-V1.1.2.exe`
+1. 双击运行安装程序 `CetAssistTool-Setup-Release-V{版本号}.exe`（如 `CetAssistTool-Setup-Release-V1.1.x.exe`）
 2. 选择安装语言（简体中文 / English）
 3. 安装程序将自动安装到 `D:\Program Files (x86)\CetXiyuan\CetAssistTool`
 4. 安装完成后可选择是否创建桌面快捷方式
@@ -259,18 +259,12 @@ CetAssistTool-Release/
 ├── opengl32sw.dll
 ├── Qt5Core.dll
 ├── Qt5Gui.dll
-├── Qt5Network.dll
-├── Qt5Svg.dll
 ├── Qt5Widgets.dll
-├── libcrypto-1_1.dll
-├── libssl-1_1.dll
 ├── imageformats/
 │   ├── qgif.dll
 │   ├── qico.dll
 │   ├── qjpeg.dll
 │   └── ...
-├── iconengines/
-│   └── qsvgicon.dll
 ├── platforms/
 │   └── qwindows.dll
 └── styles/
@@ -285,7 +279,7 @@ CetAssistTool-Release/
 3. 更新 version.h 版本号
 4. 更新 CetAssistTool.iss 中的 MyAppVersion
 5. Inno Setup 编译生成安装包
-   输出: CetAssistTool-Setup-Release-V1.1.2.exe
+   输出: CetAssistTool-Setup-{MyVersionTip}-V{MyAppVersion}.exe
 ```
 
 具体步骤：
@@ -412,7 +406,7 @@ HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run
 |------|------|----------|
 | "应用程序无法正常启动(0xc000007b)" | 32/64 位 DLL 混用 | 确保系统 PATH 中没有其他版本的 Qt DLL；使用 `windeployqt` 部署 |
 | 程序启动后立即退出 | 单实例检测触发（已有实例在运行） | 检查系统托盘是否有已有实例；或在任务管理器结束 CetAssistTool.exe |
-| 剪贴板记录不工作 | 某些应用使用特殊剪贴板格式 | `modeChanged` 仅处理纯文本和 Clipboard 模式 |
+| 剪贴板记录不工作 | 某些应用使用特殊剪贴板格式 | `modeChanged` 仅处理 Clipboard 模式下的文本内容 |
 | 窗口不显示 | 程序初始状态为最小化 | 单击系统托盘图标还原窗口 |
 
 ### 10.3 打包问题

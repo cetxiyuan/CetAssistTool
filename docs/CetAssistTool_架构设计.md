@@ -1,7 +1,7 @@
 # CetAssistTool 架构设计
 
 > 作者：CetXiyuan
-> 文档生成日期：2025-05-11 / 更新：2026-06-29
+> 文档生成日期：2025-05-11 / 更新：2026-07-16
 
 ---
 
@@ -106,7 +106,6 @@ CetAssistTool/
 │   ├── Qt5*.dll             # Qt 运行库
 │   ├── platforms/           # 平台插件 (qwindows.dll)
 │   ├── imageformats/        # 图像格式插件
-│   ├── iconengines/         # 图标引擎插件
 │   └── styles/              # 样式插件
 │
 ├── CetAssistTool-Setup/
@@ -146,7 +145,7 @@ CetAssistTool/
 
 | 功能点 | 实现方式 | 代码位置 |
 |--------|----------|----------|
-| 单实例检测 | `QSharedMemory::attach()` | main.cpp:38-44 |
+| 单实例检测 | `QSharedMemory::attach()` | main.cpp:38-45 |
 | 开机自启动 | 注册表 `HKCU\...\Run` | main.cpp:12-27 |
 | 高 DPI 支持 | `Qt::AA_EnableHighDpiScaling` | main.cpp:32 |
 | DPI 缩放策略 | `setHighDpiScaleFactorRoundingPolicy(PassThrough)` | main.cpp:33-34 |
@@ -306,11 +305,11 @@ shared.create(1);  // 创建共享内存段
 |--------|------|--------|
 | `VER_MAJOR` / `VER_MINOR` / `VER_MICRO` | 三阶版本号 | 1 / 1 / 2 |
 | `IS_RELEASE_VERSION` | 控制是否为正式版 | 1 |
-| `RELEASE_DATE` | 自定义编码的发布日期 | `(CXYQK5152.CAST110.F622)` |
+| `RELEASE_DATE` | 自定义编码的发布日期（随版本更新） | `(CXYQK5152.CAST110.XXXX)` |
 | `APP_VERSION` | 版本字符串 | `1.1.2` |
 | `COMPANY_NAME` | 公司/作者名 | `CetXiyuan` |
 | `FILE_VERSION` | Windows 文件版本（数字） | `1,1,2` |
-| `VERSION_CHECK(major, minor, micro)` | 版本号数值比较 | `((1<<16)\|(1<<8)\|(2<<0))` |
+| `VERSION_CHECK(major, minor, micro)` | 版本号数值比较 | `((major<<16)\|(minor<<8)\|(micro<<0))` |
 
 ---
 
@@ -430,14 +429,15 @@ sequenceDiagram
 
 ```
 main.cpp ── mainwindow.h
- │            ├── ui_mainwindow.h (由 mainwindow.ui 生成)
- │            └── version.h
+ │            └── ui_mainwindow.h (由 mainwindow.ui 生成)
+ ├── mainwindow.cpp ── version.h
  ├── app.rc ── version.h (通过 #include)
  └── images.qrc
 ```
 
 - `main.cpp` 是唯一入口，链接所有模块
-- `mainwindow.cpp` 包含 `mainwindow.h` 和 `version.h`
+- `mainwindow.cpp` 包含 `mainwindow.h`、`ui_mainwindow.h` 和 `version.h`
+- `mainwindow.h` 仅包含 Qt 头文件（QMainWindow、QClipboard、QSystemTrayIcon），不包含 `version.h`
 - `app.rc` 通过 `#include "version.h"` 引用版本宏定义 Windows 版本资源
 
 ### 8.4 编译工具链

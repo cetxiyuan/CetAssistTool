@@ -209,7 +209,7 @@
 <h1 id="cetassisttool">CetAssistTool 架构设计</h1>
 <blockquote>
 <p>作者：CetXiyuan
-文档生成日期：2025-05-11 / 更新：2026-06-29</p>
+文档生成日期：2025-05-11 / 更新：2026-07-16</p>
 </blockquote>
 <hr />
 <h2 id="1">1. 项目概述</h2>
@@ -321,7 +321,6 @@
 │   ├── Qt5*.dll             # Qt 运行库
 │   ├── platforms/           # 平台插件 (qwindows.dll)
 │   ├── imageformats/        # 图像格式插件
-│   ├── iconengines/         # 图标引擎插件
 │   └── styles/              # 样式插件
 │
 ├── CetAssistTool-Setup/
@@ -401,7 +400,7 @@
 <tr>
 <td>单实例检测</td>
 <td><code>QSharedMemory::attach()</code></td>
-<td>main.cpp:38-44</td>
+<td>main.cpp:38-45</td>
 </tr>
 <tr>
 <td>开机自启动</td>
@@ -631,8 +630,8 @@
 </tr>
 <tr>
 <td><code>RELEASE_DATE</code></td>
-<td>自定义编码的发布日期</td>
-<td><code>(CXYQK5152.CAST110.F622)</code></td>
+<td>自定义编码的发布日期（随版本更新）</td>
+<td><code>(CXYQK5152.CAST110.XXXX)</code></td>
 </tr>
 <tr>
 <td><code>APP_VERSION</code></td>
@@ -652,7 +651,7 @@
 <tr>
 <td><code>VERSION_CHECK(major, minor, micro)</code></td>
 <td>版本号数值比较</td>
-<td><code>((1&lt;&lt;16)\|(1&lt;&lt;8)\|(2&lt;&lt;0))</code></td>
+<td><code>((major&lt;&lt;16)\|(minor&lt;&lt;8)\|(micro&lt;&lt;0))</code></td>
 </tr>
 </tbody>
 </table>
@@ -778,15 +777,16 @@ insertHtml() 插入到 QTextEdit 头部
 <p>无第三方库依赖。所有功能基于 Qt 框架和 Windows API 实现。</p>
 <h3 id="83">8.3 内部模块依赖关系</h3>
 <div class="codehilite"><pre><span></span><code>main.cpp ── mainwindow.h
- │            ├── ui_mainwindow.h (由 mainwindow.ui 生成)
- │            └── version.h
+ │            └── ui_mainwindow.h (由 mainwindow.ui 生成)
+ ├── mainwindow.cpp ── version.h
  ├── app.rc ── version.h (通过 #include)
  └── images.qrc
 </code></pre></div>
 
 <ul>
 <li><code>main.cpp</code> 是唯一入口，链接所有模块</li>
-<li><code>mainwindow.cpp</code> 包含 <code>mainwindow.h</code> 和 <code>version.h</code></li>
+<li><code>mainwindow.cpp</code> 包含 <code>mainwindow.h</code>、<code>ui_mainwindow.h</code> 和 <code>version.h</code></li>
+<li><code>mainwindow.h</code> 仅包含 Qt 头文件（QMainWindow、QClipboard、QSystemTrayIcon），不包含 <code>version.h</code></li>
 <li><code>app.rc</code> 通过 <code>#include "version.h"</code> 引用版本宏定义 Windows 版本资源</li>
 </ul>
 <h3 id="84">8.4 编译工具链</h3>

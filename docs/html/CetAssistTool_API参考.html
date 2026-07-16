@@ -209,7 +209,7 @@
 <h1 id="cetassisttool-api">CetAssistTool API 参考</h1>
 <blockquote>
 <p>作者：CetXiyuan
-文档生成日期：2025-05-11 / 更新：2026-06-29</p>
+文档生成日期：2025-05-11 / 更新：2026-07-16</p>
 </blockquote>
 <hr />
 <h2 id="1">1. 概述</h2>
@@ -491,7 +491,7 @@
 <tr>
 <td><code>APP_VERSION</code></td>
 <td><code>"1.1.2"</code></td>
-<td>三阶版本字符串。正式版为 <code>"1.1.2"</code>；补丁版为 <code>"1.1.2.9201"</code>（附加补丁包号）</td>
+<td>三阶版本字符串。正式版为 <code>"1.1.2"</code>；补丁版会在末尾附加补丁包号</td>
 </tr>
 <tr>
 <td><code>TIP_VERSION</code></td>
@@ -562,8 +562,8 @@
 </tr>
 <tr>
 <td><code>PATCH_PACKET</code></td>
-<td><code>"9201"</code></td>
-<td>补丁包号（月+日+序号）</td>
+<td>补丁包号（月+日+序号），非正式版时启用，值随每次补丁发布变化</td>
+<td></td>
 </tr>
 <tr>
 <td><code>PRODUCT_ICON</code></td>
