@@ -1,0 +1,27 @@
+CetAssistTool/version.h
+  s_3e5e5142a3fcd5::t_e15dfc5935255b 24-29
+  s_3e5e5142a3fcd5::t_7d0dcde3ba0ee9 21
+CLAUDE.md
+  s_3e5e5142a3fcd5::t_5badf90f0cc0ab 102-170,174-175
+  s_3e5e5142a3fcd5::t_8f8e10df19751e 171-173
+docs/doc_check.py
+  s_3e5e5142a3fcd5::t_2a480133288ebc 128-132
+  s_3e5e5142a3fcd5::t_23524702fdc653 150,152
+  s_3e5e5142a3fcd5::t_efe6d1eab654de 1-127,133-149,151,153-261
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dd1986abfaaf1d2e58992934eeeba8c707ac4e62",
+  "prompts": {},
+  "sessions": {
+    "s_3e5e5142a3fcd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "54101b42-8e57-4e77-91e4-c4bc10e8410d",
+        "model": "deepseek-v4-1-flash-260910"
+      },
+      "human_author": "cetxiyuan <zhengjianyu@yaxon.com>"
+    }
+  }
+}
